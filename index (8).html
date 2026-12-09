@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adelina Bekishova | Portfolio</title>
+<meta name="description" content="Personal portfolio of Adelina Bekishova, Computer Science student at Pacific States University.">
+<style>
+:root{--y:#FFD43B;--blue:#4FC3F7;--navy:#12284C;--white:#fff;--r:24px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:"Segoe UI",Poppins,Arial,sans-serif;color:var(--navy);background:var(--white);line-height:1.6}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h2{font-size:2.2rem;text-align:center;margin-bottom:1.2em}
+h2::after{content:"";display:block;width:70px;height:6px;border-radius:6px;margin:10px auto 0;background:linear-gradient(90deg,var(--y),var(--blue))}
+section{padding:80px 6vw;position:relative;overflow:hidden}
+.alt{background:linear-gradient(135deg,#E3F6FF,#FFF6CC)}
+.center{text-align:center}
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 6vw;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(18,40,76,.1)}
+.logo{font-weight:800;font-size:1.4rem;color:var(--navy);text-decoration:none}.logo span{color:var(--y);text-shadow:0 0 0 var(--navy)}
+nav a{margin-left:10px;color:var(--navy);text-decoration:none;font-weight:600;padding:6px 10px;border-radius:12px;transition:.2s}
+nav a:hover{background:var(--y)}
+.burger{display:none;background:var(--y);border:0;border-radius:12px;font-size:1.4rem;padding:4px 12px;cursor:pointer;color:var(--navy)}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:space-between;gap:40px;padding-top:110px;background:linear-gradient(135deg,var(--y) 0%,#FFF1A8 45%,var(--blue) 100%)}
+.hero-text{max-width:560px;z-index:1}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem)}
+.hero em{font-style:normal;background:var(--white);padding:0 12px;border-radius:16px;display:inline-block}
+.tag{font-weight:700}
+.photo-missing{display:flex;align-items:center;justify-content:center;font-size:4rem;font-weight:800;background:var(--white);color:var(--navy)}
+.photo{width:min(340px,80%);aspect-ratio:3/4;object-fit:cover;border-radius:40% 60% 50% 50%/50% 40% 60% 50%;border:8px solid var(--white);box-shadow:0 20px 40px rgba(18,40,76,.25);z-index:1;animation:float 5s ease-in-out infinite}
+.blob{position:absolute;border-radius:50%;opacity:.5;animation:float 7s ease-in-out infinite}
+.b1{width:260px;height:260px;background:var(--white);top:8%;right:30%}
+.b2{width:180px;height:180px;background:var(--navy);opacity:.12;bottom:6%;left:4%}
+@keyframes float{50%{transform:translateY(-14px)}}
+.btn{display:inline-block;background:var(--navy);color:var(--white);border:0;padding:14px 30px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;transition:.25s;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.btn:hover{transform:translateY(-4px) scale(1.03);background:#1d3d70}
+.btn.small{padding:10px 22px}
+.grid{display:grid;gap:24px;max-width:1100px;margin:0 auto}
+.two{grid-template-columns:1fr 1fr}
+.cards{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--white);border-radius:var(--r);padding:26px;box-shadow:0 8px 24px rgba(18,40,76,.1);border-top:6px solid var(--y);transition:.3s}
+.cards .card:nth-child(even){border-top-color:var(--blue)}
+.card:hover{transform:translateY(-6px)}
+.card i{font-style:normal;font-size:2.4rem;display:block;margin-bottom:6px}
+.tilt:hover{transform:translateY(-6px) rotate(-2deg)}
+.timeline{list-style:none;margin:0;padding:0 0 0 24px;border-left:5px solid var(--blue)}
+.timeline li{background:var(--white);border-radius:18px;padding:14px 18px;margin-bottom:16px;position:relative;box-shadow:0 4px 14px rgba(18,40,76,.08)}
+.timeline li::before{content:"";position:absolute;left:-39px;top:20px;width:18px;height:18px;border-radius:50%;background:var(--y);border:4px solid var(--navy)}
+.timeline span{display:block;font-size:.95rem}
+.project{max-width:800px;margin:0 auto 24px}
+.project ul{padding-left:20px}
+.badge{display:inline-block;background:var(--y);padding:4px 14px;border-radius:999px;font-weight:700;font-size:.85rem;margin-bottom:10px}
+.badge.ok{background:var(--blue)}
+.todo{font-style:italic;opacity:.7}
+.quiz{max-width:700px;margin:0 auto;text-align:center}
+.progress{height:10px;background:#E3F6FF;border-radius:10px;margin-bottom:20px;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--y),var(--blue));transition:width .4s}
+.answers{display:grid;gap:12px}
+.answers button{padding:14px;border-radius:18px;border:2px solid var(--blue);background:var(--white);color:var(--navy);font-size:1rem;font-weight:600;cursor:pointer;transition:.2s}
+.answers button:hover,.answers button:focus-visible{background:var(--y);border-color:var(--y);transform:scale(1.02)}
+footer{text-align:center;padding:24px;background:var(--navy);color:var(--white)}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.show{opacity:1;transform:none}
+@media(max-width:900px){
+ .burger{display:block}
+ nav{position:absolute;top:100%;left:0;right:0;background:var(--white);display:none;flex-direction:column;padding:10px 6vw;box-shadow:0 8px 12px rgba(18,40,76,.1)}
+ nav.open{display:flex}
+ nav a{margin:0;padding:12px}
+ .hero{flex-direction:column-reverse;text-align:center;padding-top:100px}
+ .two{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a href="#home" class="logo">Adelina<span>.</span></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav id="menu">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+    <a href="#projects">Projects</a><a href="#interests">Interests</a><a href="#quiz">Quiz</a><a href="#resume">Résumé</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="hero-text">
+    <p class="tag">Hello, welcome! 👋</p>
+    <h1>I'm <em>Adelina Bekishova</em></h1>
+    <p>A motivated and creative Computer Science student who loves technology, strategy and learning something new every day.</p>
+    <a class="btn" href="#projects">Explore My Portfolio</a>
+  </div>
+  <img class="photo" id="profilePhoto" src="photo.jpg" alt="Portrait of Adelina Bekishova standing on a staircase">
+  <div class="photo photo-missing" id="photoFallback" hidden role="img" aria-label="Photo not found">AB</div>
+</section>
+
+<section id="about" class="reveal">
+  <h2>About Me</h2>
+  <div class="grid two">
+    <div class="card">
+      <p>Hi! I'm Adelina. I enjoy mixing logic with creativity, whether I'm planning a chess move, learning to code or baking something sweet. I like growing as a person and trying new things.</p>
+      <p>Right now I'm studying programming and I'm excited to build projects that show what I can do.</p>
+    </div>
+    <ol class="timeline">
+      <li><b>Gymnasium No. 70</b><span>Bishkek, Kyrgyzstan — graduated</span></li>
+      <li><b>Pacific States University</b><span>Bachelor's program in Programming / Computer Science — current</span></li>
+      <li><b>Next</b><span>Building projects and developing my skills</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="skills" class="alt reveal">
+  <h2>My Skills</h2>
+  <div class="grid cards">
+    <div class="card"><i>💻</i><h3>Programming &amp; Tech</h3><p>Learning the fundamentals of programming as a university student.</p></div>
+    <div class="card"><i>🧩</i><h3>Problem-Solving</h3><p>Breaking big tasks into small, clear steps.</p></div>
+    <div class="card"><i>🎨</i><h3>Creativity</h3><p>Bringing fresh ideas to designs and projects.</p></div>
+    <div class="card"><i>💬</i><h3>Communication</h3><p>Sharing ideas clearly and listening to others.</p></div>
+    <div class="card"><i>🤝</i><h3>Teamwork</h3><p>Volleyball taught me how to play as a team.</p></div>
+    <div class="card"><i>♟️</i><h3>Strategic Thinking</h3><p>Chess trains me to plan ahead.</p></div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <h2>My Projects</h2>
+  <div class="card project">
+    <span class="badge ok">Completed</span>
+    <h3>School Website Development</h3>
+    <p>During my time as Minister of Culture at my school, I created a website for the school. It was intended to provide information about the school, including general information about the institution and ways for people to contact the school.</p>
+  </div>
+  <div class="card project">
+    <span class="badge ok">Completed</span>
+    <h3>This Portfolio Website</h3>
+    <ul>
+      <li><b>What it does:</b> Presents who I am, my skills and my interests, and includes an interactive quiz.</li>
+      <li><b>Problem it solves:</b> Gives one clear place to introduce myself to instructors and employers.</li>
+      <li><b>My contribution:</b> Content, structure and the quiz logic.</li>
+      <li><b>Tools used:</b> HTML, CSS, JavaScript, GitHub Pages.</li>
+    </ul>
+  </div>
+  <div class="center"><a class="btn small" href="https://github.com/adelbek194-ctrl?tab=repositories" target="_blank" rel="noopener">More on my GitHub</a></div>
+</section>
+
+<section id="interests" class="alt reveal">
+  <h2>My Interests</h2>
+  <div class="grid cards four">
+    <div class="card tilt"><i>♟️</i><h3>Chess</h3><p>Strategy, patience and thinking ahead.</p></div>
+    <div class="card tilt"><i>🏐</i><h3>Volleyball</h3><p>Energy, teamwork and fun.</p></div>
+    <div class="card tilt"><i>💃</i><h3>Dancing</h3><p>Expressing myself through movement.</p></div>
+    <div class="card tilt"><i>🧁</i><h3>Pastry &amp; Confectionery</h3><p>Creativity you can taste.</p></div>
+  </div>
+</section>
+
+<section id="quiz" class="reveal">
+  <h2>Discover My Interests</h2>
+  <div class="card quiz" id="quizBox">
+    <div class="progress"><div id="bar"></div></div>
+    <h3 id="question"></h3>
+    <div id="answers" class="answers"></div>
+    <div id="result" hidden>
+      <h3 id="resultTitle"></h3>
+      <p id="resultText"></p>
+      <button class="btn" id="restart">Restart Quiz</button>
+    </div>
+  </div>
+</section>
+
+<section id="resume" class="center reveal">
+  <h2>Résumé</h2>
+  <a class="btn" href="https://1drv.ms/w/c/6F9C8C5E7E96072D/IQCZ-PM1H098T5X2MqAz0E74ASSJs7YZPfOIkihkQZMPB0s?e=4smwNU" target="_blank" rel="noopener">View My Résumé</a>
+</section>
+
+<section id="contact" class="alt center reveal">
+  <h2>Contact</h2>
+  <p>I'd love to hear from you! Send me a message on Instagram.</p>
+  <a class="btn" href="https://www.instagram.com/adbestt/" target="_blank" rel="noopener">📷 Instagram</a>
+</section>
+</main>
+<footer>© 2026 Adelina Bekishova</footer>
+<script>
+/* ===== "Discover My Interests" quiz =====
+   How it works:
+   1. Each answer is worth 1 point for one interest (chess, volleyball, dance, pastry).
+   2. showQuestion() displays the current question and its answer buttons.
+   3. chooseAnswer() adds a point to the chosen interest and moves on.
+   4. When questions run out, showResult() finds the interest with the most points
+      (loop + if/else) and shows a matching message.
+   5. restartQuiz() resets all variables so the quiz can be taken again. */
+
+// Quiz data: each answer has a label and the interest it scores for
+const questions = [
+  { text: "It's a free Saturday. What do you pick?", answers: [
+    { label: "A strategy game", key: "chess" },
+    { label: "A match with friends", key: "volleyball" },
+    { label: "Music on and move!", key: "dance" },
+    { label: "Baking something sweet", key: "pastry" } ] },
+  { text: "Which describes you best?", answers: [
+    { label: "Thoughtful planner", key: "chess" },
+    { label: "Team player", key: "volleyball" },
+    { label: "Expressive and energetic", key: "dance" },
+    { label: "Creative and detail-loving", key: "pastry" } ] },
+  { text: "Pick a perfect compliment:", answers: [
+    { label: "Smart move!", key: "chess" },
+    { label: "Great teamwork!", key: "volleyball" },
+    { label: "What a performance!", key: "dance" },
+    { label: "This tastes amazing!", key: "pastry" } ] },
+  { text: "Choose a place to be:", answers: [
+    { label: "A quiet table with a board", key: "chess" },
+    { label: "A sunny court", key: "volleyball" },
+    { label: "A stage or dance floor", key: "dance" },
+    { label: "A cozy kitchen", key: "pastry" } ] }
+];
+
+// Text shown for each possible result
+const results = {
+  chess: ["♟️ You're a Chess Mind!", "You love planning ahead, just like Adelina does over the chess board."],
+  volleyball: ["🏐 You're a Volleyball Spirit!", "You thrive in a team and love active fun, like Adelina on the court."],
+  dance: ["💃 You're a Born Dancer!", "You express yourself through movement, something Adelina enjoys too."],
+  pastry: ["🧁 You're a Sweet Creator!", "You love making delicious things, just like Adelina with pastry."]
+};
+
+// Display names used in a tie result
+const labels = { chess: "Chess", volleyball: "Volleyball", dance: "Dancing", pastry: "Pastry" };
+
+// Variables that track the quiz state
+let current = 0;
+let scores = { chess: 0, volleyball: 0, dance: 0, pastry: 0 };
+
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const resultEl = document.getElementById("result");
+const barEl = document.getElementById("bar");
+
+// Show the current question and build its buttons
+function showQuestion() {
+  const q = questions[current];
+  questionEl.textContent = q.text;
+  answersEl.innerHTML = "";
+  q.answers.forEach(function (a) {
+    const btn = document.createElement("button");
+    btn.textContent = a.label;
+    btn.addEventListener("click", function () { chooseAnswer(a.key); });
+    answersEl.appendChild(btn);
+  });
+  barEl.style.width = (current / questions.length) * 100 + "%";
+}
+
+// Add a point for the chosen interest, then go on or finish
+function chooseAnswer(key) {
+  scores[key] += 1;
+  current += 1;
+  if (current < questions.length) {   // CONDITIONAL: more questions left?
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+// Find the highest score and display the matching result
+function showResult() {
+  let highest = 0;
+  let winners = [];                    // interests that share the top score
+  for (const key in scores) {          // LOOP: compare every interest
+    if (scores[key] > highest) {       // new highest score: start a new list
+      highest = scores[key];
+      winners = [key];
+    } else if (scores[key] === highest) { // same as highest: tie, add to list
+      winners.push(key);
+    }
+  }
+  if (winners.length === 1) {          // CONDITIONAL: one clear winner
+    document.getElementById("resultTitle").textContent = results[winners[0]][0];
+    document.getElementById("resultText").textContent = results[winners[0]][1];
+  } else {                             // CONDITIONAL: tie between two or more
+    const names = winners.map(function (k) { return labels[k]; }).join(" + ");
+    document.getElementById("resultTitle").textContent = "🌈 It's a tie: " + names + "!";
+    document.getElementById("resultText").textContent = "You have several interests in common with Adelina, so your result is a mix. Restart to try different answers.";
+  }
+  questionEl.hidden = true;
+  answersEl.hidden = true;
+  resultEl.hidden = false;
+  barEl.style.width = "100%";
+}
+
+// Reset everything and start again
+function restartQuiz() {
+  current = 0;
+  scores = { chess: 0, volleyball: 0, dance: 0, pastry: 0 };
+  questionEl.hidden = false;
+  answersEl.hidden = false;
+  resultEl.hidden = true;
+  showQuestion();
+}
+
+document.getElementById("restart").addEventListener("click", restartQuiz);
+showQuestion();
+
+/* ===== Mobile menu ===== */
+const burger = document.getElementById("burger");
+const menu = document.getElementById("menu");
+burger.addEventListener("click", function () {
+  setMenu(!menu.classList.contains("open"));
+});
+// Open or close the menu and keep aria-expanded in sync
+function setMenu(open) {
+  menu.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", String(open));
+  burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+menu.querySelectorAll("a").forEach(function (a) {
+  a.addEventListener("click", function () { setMenu(false); });
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") setMenu(false);
+});
+
+/* ===== Profile photo: try common filenames, then show initials ===== */
+const photo = document.getElementById("profilePhoto");
+const photoNames = ["photo.jpg", "photo.jpeg", "photo.png", "photo.JPG", "photo.webp"];
+let photoIndex = 0;
+photo.addEventListener("error", function () {
+  photoIndex += 1;
+  if (photoIndex < photoNames.length) {
+    photo.src = photoNames[photoIndex];
+  } else {
+    photo.hidden = true;
+    document.getElementById("photoFallback").hidden = false;
+  }
+});
+
+/* ===== Reveal sections on scroll ===== */
+const io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("show"); });
+}, { threshold: 0.1 });
+document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+</script>
+</body>
+</html>
